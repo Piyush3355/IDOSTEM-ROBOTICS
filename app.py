@@ -12,8 +12,15 @@ DB_PATH = os.path.join(BASE_DIR, 'idostem.db')
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path='')
 CORS(app)
 
+SPACEDUX_DB_PATH = os.path.join(BASE_DIR, 'spacedux.db')
+
 def get_db():
     conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+def get_spacedux_db():
+    conn = sqlite3.connect(SPACEDUX_DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -26,15 +33,158 @@ def generate_rzp_id():
     chars = ''.join(random.choices(string.ascii_letters + string.digits, k=14))
     return f"order_rzp_{chars}"
 
+def generate_spx_id(prefix):
+    digits = ''.join(random.choices(string.digits, k=6))
+    return f"SPX-{prefix}-{digits}"
+
 # ───── API ENDPOINTS ───── #
 
 @app.route('/api/health', methods=['GET'])
 def health():
     return jsonify({
         "status": "online",
+        "brand": "SPACEDUX Aerospace & Robotics Education Labs",
         "database": "SQLite 3",
-        "server": "IDOSTEM LABS Backend Engine v2.0",
+        "server": "SPACEDUX Backend Core Engine v3.0",
         "payment_gateway": "Razorpay Simulated SDK"
+    })
+
+# ───── SPACEDUX API ROUTES ───── #
+
+@app.route('/api/spacedux/courses', methods=['GET'])
+def get_spacedux_courses():
+    conn = get_spacedux_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM courses")
+    rows = cursor.fetchall()
+    conn.close()
+
+    result = []
+    for r in rows:
+        c = dict(r)
+        c['highlights'] = json.loads(c['highlights'])
+        result.append(c)
+    return jsonify(result)
+
+@app.route('/api/spacedux/bookings', methods=['POST'])
+def create_spacedux_booking():
+    data = request.json or {}
+    student_name = data.get('student_name', 'Student Innovator')
+    email = data.get('email', '')
+    phone = data.get('phone', '')
+    institution = data.get('institution', 'School/College')
+    course_name = data.get('course_name', 'FPV Drone Piloting')
+    batch_date = data.get('batch_date', 'Upcoming Weekend Batch')
+    amount = int(data.get('amount', 4999))
+
+    booking_ref = generate_spx_id('BOOK')
+
+    conn = get_spacedux_db()
+    cursor = conn.cursor()
+    cursor.execute('''
+    INSERT INTO bookings (booking_ref, student_name, email, phone, institution, course_name, batch_date, amount, payment_status)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'CONFIRMED')
+    ''', (booking_ref, student_name, email, phone, institution, course_name, batch_date, amount))
+    conn.commit()
+    conn.close()
+
+    return jsonify({
+        "success": True,
+        "booking_ref": booking_ref,
+        "student_name": student_name,
+        "course_name": course_name,
+        "batch_date": batch_date,
+        "amount": amount,
+        "message": "Seat successfully reserved & stored in SPACEDUX database!"
+    })
+
+@app.route('/api/spacedux/proposals', methods=['POST'])
+def create_spacedux_proposal():
+    data = request.json or {}
+    institution_name = data.get('institution_name', 'Delhi Public School')
+    institution_type = data.get('institution_type', 'K-12 School')
+    contact_person = data.get('contact_person', 'Principal')
+    email = data.get('email', '')
+    phone = data.get('phone', '')
+    city = data.get('city', 'New Delhi')
+    lab_type = data.get('lab_type', 'Robotics & Drone Innovation Lab')
+    student_capacity = int(data.get('student_capacity', 50))
+    estimated_budget = int(data.get('estimated_budget', 250000))
+
+    proposal_ref = generate_spx_id('LAB')
+
+    conn = get_spacedux_db()
+    cursor = conn.cursor()
+    cursor.execute('''
+    INSERT INTO lab_proposals (proposal_ref, institution_name, institution_type, contact_person, email, phone, city, lab_type, student_capacity, estimated_budget)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ''', (proposal_ref, institution_name, institution_type, contact_person, email, phone, city, lab_type, student_capacity, estimated_budget))
+    conn.commit()
+    conn.close()
+
+    return jsonify({
+        "success": True,
+        "proposal_ref": proposal_ref,
+        "institution_name": institution_name,
+        "lab_type": lab_type,
+        "student_capacity": student_capacity,
+        "estimated_budget": estimated_budget,
+        "message": "Lab setup proposal generated & stored in SPACEDUX database!"
+    })
+
+@app.route('/api/spacedux/leads', methods=['POST'])
+def create_spacedux_lead():
+    data = request.json or {}
+    name = data.get('name', 'Interested Student/Parent')
+    email = data.get('email', '')
+    phone = data.get('phone', '')
+    interest = data.get('interest', 'Drone & Space Lab Guidebook PDF')
+
+    conn = get_spacedux_db()
+    cursor = conn.cursor()
+    cursor.execute('''
+    INSERT INTO leads (name, email, phone, interest)
+    VALUES (?, ?, ?, ?)
+    ''', (name, email, phone, interest))
+    lead_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+
+    return jsonify({
+        "success": True,
+        "lead_id": f"SPX-LEAD-{lead_id:04d}",
+        "message": "Lead magnet download link sent to phone & recorded in database!"
+    })
+
+@app.route('/api/spacedux/admin', methods=['GET'])
+def get_spacedux_admin():
+    conn = get_spacedux_db()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM bookings ORDER BY id DESC")
+    bookings = [dict(r) for r in cursor.fetchall()]
+
+    cursor.execute("SELECT * FROM lab_proposals ORDER BY id DESC")
+    proposals = [dict(r) for r in cursor.fetchall()]
+
+    cursor.execute("SELECT * FROM leads ORDER BY id DESC")
+    leads = [dict(r) for r in cursor.fetchall()]
+
+    cursor.execute("SELECT * FROM courses")
+    courses = [dict(r) for r in cursor.fetchall()]
+
+    conn.close()
+
+    return jsonify({
+        "database_file": SPACEDUX_DB_PATH,
+        "total_bookings": len(bookings),
+        "total_proposals": len(proposals),
+        "total_leads": len(leads),
+        "total_courses": len(courses),
+        "bookings": bookings,
+        "lab_proposals": proposals,
+        "leads": leads,
+        "courses": courses
     })
 
 # 1. GET ALL PRODUCTS

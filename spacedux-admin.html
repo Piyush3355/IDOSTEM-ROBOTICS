@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPACEDUX Database Admin — Master Leads & Booking Inspector</title>
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    body {
+      background: #030712;
+      color: #fff;
+      padding: 40px 0;
+    }
+    .spx-admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: rgba(11, 19, 41, 0.7);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .stat-card h3 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #00f0ff;
+      font-family: var(--font-mono);
+    }
+    .data-section {
+      margin-bottom: 40px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(11, 19, 41, 0.7);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .data-table th, .data-table td {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+    }
+    .data-table th {
+      background: rgba(0, 240, 255, 0.06);
+      color: #00f0ff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="spx-admin-header">
+      <div>
+        <span class="slide-tag" style="background:rgba(0,240,255,0.15);color:#00f0ff;">SPACEDUX DATABASE CONTROL CENTER</span>
+        <h1 style="margin-top:4px;">SPACEDUX <span class="gradient-text">Master Inspector</span></h1>
+      </div>
+      <a href="spacedux.html" class="btn btn-secondary">← Back to SPACEDUX Website</a>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <h3 id="stat-bookings">0</h3>
+        <p style="color:var(--text-secondary);font-size:0.8rem;text-transform:uppercase;">Workshop Bookings</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="stat-proposals" style="color:#a855f7;">0</h3>
+        <p style="color:var(--text-secondary);font-size:0.8rem;text-transform:uppercase;">School Lab Proposals</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="stat-leads" style="color:#f97316;">0</h3>
+        <p style="color:var(--text-secondary);font-size:0.8rem;text-transform:uppercase;">Ad Download Leads</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="stat-courses" style="color:#22c55e;">4</h3>
+        <p style="color:var(--text-secondary);font-size:0.8rem;text-transform:uppercase;">Active Courses</p>
+      </div>
+    </div>
+
+    <!-- 1. WORKSHOP BOOKINGS TABLE -->
+    <div class="data-section">
+      <h3>Workshop &amp; Course Bookings (<span style="color:#00f0ff;" id="count-bookings">0</span>)</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Booking Ref</th>
+              <th>Student Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Institution</th>
+              <th>Course Name</th>
+              <th>Amount</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-bookings">
+            <tr><td colspan="8">Loading workshop bookings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. SCHOOL & COLLEGE LAB PROPOSALS TABLE -->
+    <div class="data-section">
+      <h3>School &amp; College Lab Proposals (<span style="color:#a855f7;" id="count-proposals">0</span>)</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Proposal Ref</th>
+              <th>Institution</th>
+              <th>Type</th>
+              <th>Contact Person</th>
+              <th>Email / Phone</th>
+              <th>Lab Module</th>
+              <th>Capacity</th>
+              <th>Est. Budget</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-proposals">
+            <tr><td colspan="9">Loading lab proposals...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. MARKETING AD DOWNLOAD LEADS TABLE -->
+    <div class="data-section">
+      <h3>Marketing Ad &amp; PDF Download Leads (<span style="color:#f97316;" id="count-leads">0</span>)</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Lead ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Interest Magnet</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-leads">
+            <tr><td colspan="6">Loading leads...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadAdminData() {
+      try {
+        const res = await fetch('/api/spacedux/admin');
+        const data = await res.json();
+
+        document.getElementById('stat-bookings').innerText = data.total_bookings;
+        document.getElementById('stat-proposals').innerText = data.total_proposals;
+        document.getElementById('stat-leads').innerText = data.total_leads;
+        document.getElementById('stat-courses').innerText = data.total_courses;
+
+        document.getElementById('count-bookings').innerText = data.total_bookings;
+        document.getElementById('count-proposals').innerText = data.total_proposals;
+        document.getElementById('count-leads').innerText = data.total_leads;
+
+        // Render Bookings
+        const tbodyB = document.getElementById('tbody-bookings');
+        if (data.bookings.length === 0) {
+          tbodyB.innerHTML = '<tr><td colspan="8" style="text-align:center;">No workshop bookings recorded yet. Book a seat on the landing page!</td></tr>';
+        } else {
+          tbodyB.innerHTML = data.bookings.map(b => `
+            <tr>
+              <td style="font-family:var(--font-mono);color:#00f0ff;font-weight:700;">${b.booking_ref}</td>
+              <td>${b.student_name}</td>
+              <td>${b.email}</td>
+              <td>${b.phone}</td>
+              <td>${b.institution}</td>
+              <td style="color:#a855f7;">${b.course_name}</td>
+              <td style="font-family:var(--font-mono);color:#22c55e;">₹${b.amount}</td>
+              <td>${b.created_at}</td>
+            </tr>
+          `).join('');
+        }
+
+        // Render Proposals
+        const tbodyP = document.getElementById('tbody-proposals');
+        if (data.lab_proposals.length === 0) {
+          tbodyP.innerHTML = '<tr><td colspan="9" style="text-align:center;">No lab setup proposals generated yet.</td></tr>';
+        } else {
+          tbodyP.innerHTML = data.lab_proposals.map(p => `
+            <tr>
+              <td style="font-family:var(--font-mono);color:#a855f7;font-weight:700;">${p.proposal_ref}</td>
+              <td><strong>${p.institution_name}</strong></td>
+              <td>${p.institution_type}</td>
+              <td>${p.contact_person}</td>
+              <td>${p.email}<br><small style="color:var(--text-secondary);">${p.phone}</small></td>
+              <td>${p.lab_type}</td>
+              <td>${p.student_capacity} Students</td>
+              <td style="font-family:var(--font-mono);color:#00f0ff;">₹${p.estimated_budget.toLocaleString()}</td>
+              <td>${p.created_at}</td>
+            </tr>
+          `).join('');
+        }
+
+        // Render Leads
+        const tbodyL = document.getElementById('tbody-leads');
+        if (data.leads.length === 0) {
+          tbodyL.innerHTML = '<tr><td colspan="6" style="text-align:center;">No ad magnet downloads yet.</td></tr>';
+        } else {
+          tbodyL.innerHTML = data.leads.map(l => `
+            <tr>
+              <td style="font-family:var(--font-mono);color:#f97316;">SPX-LEAD-${l.id}</td>
+              <td>${l.name}</td>
+              <td>${l.email}</td>
+              <td>${l.phone}</td>
+              <td><span class="slide-tag" style="background:rgba(249,115,22,0.15);color:#f97316;">${l.interest}</span></td>
+              <td>${l.created_at}</td>
+            </tr>
+          `).join('');
+        }
+      } catch(err) {
+        console.error('SPACEDUX Admin API Error:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadAdminData);
+  </script>
+</body>
+</html>
