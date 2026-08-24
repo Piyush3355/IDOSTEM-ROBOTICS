@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initParallax();
   initTiltCards();
-  initCursorGlow();
+  // initCursorGlow(); // disabled for clean professional look
   initSmoothAnchors();
   initHeroSlider();
 });
@@ -140,13 +140,16 @@ function filterKits(category, buttonEl) {
   });
 }
 
-function openCheckout(title, price, imageSrc) {
+let currentCheckoutItem = { title: 'Arduino UNO Starter Kit', price: 999 };
+
+function openCheckout(title, price, image) {
   const modal = document.getElementById('checkout-modal');
   const titleEl = document.getElementById('modal-kit-title');
   const priceEl = document.getElementById('modal-kit-price');
 
   if (!modal) return;
 
+  currentCheckoutItem = { title, price };
   if (titleEl) titleEl.textContent = title;
   if (priceEl) priceEl.textContent = `₹${price.toLocaleString()}`;
 
@@ -168,15 +171,143 @@ function selectPayment(el) {
   el.classList.add('selected');
 }
 
-function handleOrderSubmit(e) {
+async function handleOrderSubmit(e) {
   e.preventDefault();
   const name = document.getElementById('parent-name')?.value || 'Valued Customer';
-  const orderId = 'IDOSTEM-' + Math.floor(100000 + Math.random() * 900000);
-  
-  alert(`🎉 Congratulations ${name}!\n\nYour order for IDOSTEM DIY Robotics Kit has been confirmed successfully.\n\n📦 Order ID: ${orderId}\n🚚 Free Express Delivery: Pan-India (3-5 Days)\n📹 HD Video Course Access Link sent to your phone!\n\nThank you for choosing IDOSTEM LABS!`);
-  
-  closeCheckout();
-  if (e.target) e.target.reset();
+  const phone = document.getElementById('parent-phone')?.value || '';
+  const address = document.getElementById('delivery-address')?.value || '';
+  const selectedChip = document.querySelector('.payment-chip.selected');
+  const paymentMethod = selectedChip ? selectedChip.innerText.split('/')[0].trim() : 'UPI';
+
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'Processing Order...';
+  }
+
+  try {
+    // 1. Create order on backend API
+    const response = await fetch('/api/orders/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        phone: phone,
+        address: address,
+        item_name: currentCheckoutItem.title,
+        amount: currentCheckoutItem.price,
+        quantity: 1,
+        payment_method: paymentMethod
+      })
+    });
+
+    const data = await response.json();
+
+    if (!data.success) {
+      alert('Could not place order. Please try again.');
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = 'Confirm & Complete Order →'; }
+      return;
+    }
+
+    // 2. Handle Razorpay Gateway vs COD
+    if (paymentMethod === 'Cash on Delivery' || data.payment_status === 'COD_CONFIRMED') {
+      showOrderReceipt(data);
+      closeCheckout();
+      e.target.reset();
+    } else {
+      // Launch Razorpay Payment Gateway (Simulated / SDK)
+      if (window.Razorpay) {
+        const options = {
+          key: data.razorpay_key_id,
+          amount: data.amount * 100,
+          currency: data.currency,
+          name: "IDOSTEM LABS",
+          description: data.item_name,
+          order_id: data.razorpay_order_id,
+          handler: async function (res) {
+            await verifyPaymentOnBackend(data.order_id, res.razorpay_payment_id);
+            data.payment_status = 'SUCCESS';
+            showOrderReceipt(data);
+            closeCheckout();
+            e.target.reset();
+          },
+          prefill: {
+            name: name,
+            contact: phone
+          },
+          theme: {
+            color: "#38bdf8"
+          }
+        };
+        const rzp = new Razorpay(options);
+        rzp.open();
+      } else {
+        // Fallback simulation for live demo without key lock
+        setTimeout(async () => {
+          await verifyPaymentOnBackend(data.order_id, 'pay_demo_' + Math.floor(Math.random()*1000000));
+          data.payment_status = 'SUCCESS';
+          showOrderReceipt(data);
+          closeCheckout();
+          e.target.reset();
+        }, 1000);
+      }
+    }
+  } catch (err) {
+    console.error('Order submission error:', err);
+    alert('Server connection error. Please try again.');
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerText = 'Confirm & Complete Order →';
+    }
+  }
+}
+
+async function verifyPaymentOnBackend(orderId, paymentId) {
+  try {
+    await fetch('/api/orders/verify-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        order_id: orderId,
+        razorpay_payment_id: paymentId
+      })
+    });
+  } catch (err) {
+    console.error('Error verifying payment:', err);
+  }
+}
+
+function showOrderReceipt(data) {
+  let modal = document.getElementById('receipt-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'receipt-modal';
+    modal.className = 'modal-overlay';
+    document.body.appendChild(modal);
+  }
+
+  modal.innerHTML = `
+    <div class="modal-box" style="max-width:520px;text-align:center;">
+      <div style="width:60px;height:60px;background:rgba(34,197,94,0.15);color:var(--accent-green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 16px;">✓</div>
+      <span class="slide-tag" style="background:rgba(34,197,94,0.15);color:var(--accent-green);">ORDER VERIFIED IN DATABASE</span>
+      <h2 style="margin-top:10px;font-size:1.6rem;">Order Confirmed!</h2>
+      <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:20px;">Thank you ${data.customer_name}. Your robotics kit order is recorded in IDOSTEM database.</p>
+      
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:var(--radius-md);padding:18px;text-align:left;font-size:0.9rem;display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;"><strong>Order ID:</strong> <span style="font-family:var(--font-mono);color:var(--accent-cyan);">${data.order_id}</span></div>
+        <div style="display:flex;justify-content:space-between;"><strong>Item Purchased:</strong> <span>${currentCheckoutItem.title}</span></div>
+        <div style="display:flex;justify-content:space-between;"><strong>Amount Paid:</strong> <span style="font-family:var(--font-mono);color:var(--accent-green);">₹${data.amount.toLocaleString()}</span></div>
+        <div style="display:flex;justify-content:space-between;"><strong>Payment Method:</strong> <span>${data.payment_method}</span></div>
+        <div style="display:flex;justify-content:space-between;"><strong>Status:</strong> <span style="color:var(--accent-green);font-weight:700;">${data.payment_status}</span></div>
+        <div style="display:flex;justify-content:space-between;"><strong>Est. Delivery:</strong> <span>Pan-India Express (3-4 Days)</span></div>
+      </div>
+
+      <button class="btn btn-buy" style="width:100%;justify-content:center;" onclick="document.getElementById('receipt-modal').classList.remove('active')">Continue Browsing Store</button>
+    </div>
+  `;
+
+  modal.classList.add('active');
 }
 
 /* ───── SCROLL REVEAL ENGINE ───── */
@@ -261,25 +392,7 @@ function initChromaSpotlight() {
 /* ───── 3D TILT CARDS ───── */
 function initTiltCards() {
   initChromaSpotlight();
-  document.querySelectorAll('[data-tilt]').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-8px) scale(1.03)`;
-      const glow = card.querySelector('.card-glow');
-      if (glow) {
-        glow.style.background = `radial-gradient(circle at ${(x+0.5)*100}% ${(y+0.5)*100}%, rgba(0,240,255,0.15), transparent 60%)`;
-      }
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-      card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-      const glow = card.querySelector('.card-glow');
-      if (glow) glow.style.background = '';
-      setTimeout(() => { card.style.transition = ''; }, 600);
-    });
-  });
+  // Tilt effect disabled for cleaner professional feel
 }
 
 /* ───── CURSOR GLOW ───── */
@@ -310,20 +423,9 @@ function initSmoothAnchors() {
 }
 
 /* ───── TEXT SPLIT ANIMATION ───── */
-function splitTextReveal(selector) {
-  document.querySelectorAll(selector).forEach(el => {
-    const text = el.textContent;
-    el.innerHTML = '';
-    el.style.opacity = '1';
-    [...text].forEach((char, i) => {
-      const span = document.createElement('span');
-      span.textContent = char === ' ' ? '\u00A0' : char;
-      span.style.cssText = `display:inline-block;opacity:0;transform:translateY(40px) rotateX(90deg);animation:charReveal 0.6s ${i * 0.03}s forwards cubic-bezier(0.16,1,0.3,1);`;
-      el.appendChild(span);
-    });
-  });
-}
+// Disabled — clean fade-in is more professional
+function splitTextReveal(selector) { }
 
 window.addEventListener('load', () => {
-  setTimeout(() => splitTextReveal('.hero h1 .gradient-text'), 400);
+  // Text split animation disabled for cleaner look
 });

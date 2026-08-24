@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Robotics Kit Studio — IDOSTEM LABS</title>
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    .studio-container {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 36px;
+      margin-top: 30px;
+    }
+    .config-section {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .config-section h3 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .opt-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      position: relative;
+    }
+    .opt-card:hover, .opt-card.selected {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+    }
+    .opt-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      color: var(--accent-green);
+      font-weight: 900;
+    }
+    .opt-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .opt-price { font-family: var(--font-mono); color: var(--accent-cyan); font-weight: 700; font-size: 0.9rem; }
+    .opt-desc { font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px; }
+
+    /* SUMMARY SIDEBAR */
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--glass-border);
+    }
+    .summary-item:last-child { border-bottom: none; }
+    .total-price {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-dot"></div>IDO<span>STEM</span> Labs</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Kits &amp; Products</a></li>
+        <li><a href="configurator.html" class="active">Custom Kit Studio</a></li>
+        <li><a href="track.html">Track Order</a></li>
+        <li><a href="learn.html">LMS Portal</a></li>
+        <li><a href="quotation.html">Lab Quote</a></li>
+      </ul>
+      <a href="products.html" class="nav-cta">Shop Kits →</a>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top:100px;padding-bottom:80px;">
+    <div style="text-align:center;max-width:700px;margin:0 auto 40px;">
+      <span class="section-tag">BUILD YOUR OWN CUSTOM ROBOTICS KIT</span>
+      <h1>Interactive Hardware <span class="gradient-text">Configurator</span></h1>
+      <p style="color:var(--text-secondary);margin-top:8px;">Choose your microcontroller brain, chassis type, sensor array, and accessories to build a custom kit tailored to your learning goals.</p>
+    </div>
+
+    <div class="studio-container">
+      <div>
+        <!-- STEP 1: BRAIN -->
+        <div class="config-section">
+          <h3><span>1</span> Microcontroller Brain</h3>
+          <div class="option-grid">
+            <div class="opt-card selected" onclick="selectOption(this, 'brain', 'Arduino UNO R3', 450)">
+              <div class="opt-title">Arduino UNO R3</div>
+              <div class="opt-price">+₹450</div>
+              <div class="opt-desc">ATmega328P, 14 Digital Pins, 6 Analog Pins. Ideal for beginners.</div>
+            </div>
+            <div class="opt-card" onclick="selectOption(this, 'brain', 'ESP32 WiFi + BT DevKit', 650)">
+              <div class="opt-title">ESP32 WiFi + BT</div>
+              <div class="opt-price">+₹650</div>
+              <div class="opt-desc">Dual Core 240MHz, Integrated WiFi/Bluetooth. Great for IoT.</div>
+            </div>
+            <div class="opt-card" onclick="selectOption(this, 'brain', 'Arduino Mega 2560', 950)">
+              <div class="opt-title">Arduino Mega 2560</div>
+              <div class="opt-price">+₹950</div>
+              <div class="opt-desc">54 Digital Pins, 16 Analog Inputs. Heavy robotics & multi-servo control.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: CHASSIS -->
+        <div class="config-section">
+          <h3><span>2</span> Robotic Chassis &amp; Mechanical Frame</h3>
+          <div class="option-grid">
+            <div class="opt-card selected" onclick="selectOption(this, 'chassis', '4WD Acrylic Car Chassis', 550)">
+              <div class="opt-title">4WD Car Chassis</div>
+              <div class="opt-price">+₹550</div>
+              <div class="opt-desc">4x BO Motors + Wheels + Speed Encoders. All-terrain 4-wheel drive.</div>
+            </div>
+            <div class="opt-card" onclick="selectOption(this, 'chassis', '4-DOF Servo Robot Arm Frame', 850)">
+              <div class="opt-title">4-DOF Robot Arm</div>
+              <div class="opt-price">+₹850</div>
+              <div class="opt-desc">Laser-cut acrylic arm frame with claw gripper & 4x SG90 servo brackets.</div>
+            </div>
+            <div class="opt-card" onclick="selectOption(this, 'chassis', '250mm Carbon Fiber Drone Frame', 1250)">
+              <div class="opt-title">FPV Drone Frame</div>
+              <div class="opt-price">+₹1,250</div>
+              <div class="opt-desc">Ultra-light 3K carbon fiber racing quadcopter frame.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: SENSOR PACK -->
+        <div class="config-section">
+          <h3><span>3</span> Sensor &amp; Feedback Array</h3>
+          <div class="option-grid">
+            <div class="opt-card selected" onclick="selectOption(this, 'sensor', 'Ultrasonic + IR Obstacle Suite', 350)">
+              <div class="opt-title">Obstacle &amp; Line Suite</div>
+              <div class="opt-price">+₹350</div>
+              <div class="opt-desc">HC-SR04 Ultrasonic Sensor + 5-Ch Line Following IR Array.</div>
+            </div>
+            <div class="opt-card" onclick="selectOption(this, 'sensor', 'IoT Environmental Sensor Pack', 550)">
+              <div class="opt-title">IoT Environmental Pack</div>
+              <div class="opt-price">+₹550</div>
+              <div class="opt-desc">DHT22 Temp/Humidity + Sound + MQ-2 Gas + OLED Display.</div>
+            </div>
+            <div class="opt-card" onclick="selectOption(this, 'sensor', '6-DOF MPU6050 Gyro + Camera', 850)">
+              <div class="opt-title">Gyro + Camera Vision</div>
+              <div class="opt-price">+₹850</div>
+              <div class="opt-desc">MPU6050 6-axis Gyroscope/Accelerometer + FPV Camera Module.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: POWER & VIDEO COURSE -->
+        <div class="config-section">
+          <h3><span>4</span> Power &amp; Video Curriculum</h3>
+          <div class="option-grid">
+            <div class="opt-card selected" onclick="selectOption(this, 'power', 'Rechargeable Li-ion + Masterclass', 300)">
+              <div class="opt-title">Rechargeable Li-ion Pack</div>
+              <div class="opt-price">+₹300</div>
+              <div class="opt-desc">2x 18650 Battery + Dual Charger + 15 HD Video Tutorials Key.</div>
+            </div>
+            <div class="opt-card" onclick="selectOption(this, 'power', 'High-Capacity LiPo 2200mAh', 650)">
+              <div class="opt-title">High-Capacity LiPo Pack</div>
+              <div class="opt-price">+₹650</div>
+              <div class="opt-desc">11.1V 3S 2200mAh LiPo Battery + Balance Charger for Drones/Arms.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SUMMARY -->
+      <div>
+        <div class="summary-card">
+          <h3 style="margin-bottom:16px;">Custom Bundle Breakdown</h3>
+          
+          <div class="summary-item"><span>Brain:</span> <strong id="sum-brain">Arduino UNO R3</strong></div>
+          <div class="summary-item"><span>Chassis:</span> <strong id="sum-chassis">4WD Acrylic Car Chassis</strong></div>
+          <div class="summary-item"><span>Sensors:</span> <strong id="sum-sensor">Obstacle & Line Suite</strong></div>
+          <div class="summary-item"><span>Power & Course:</span> <strong id="sum-power">Rechargeable Li-ion Pack</strong></div>
+          <div class="summary-item"><span>Bundle Discount:</span> <strong style="color:var(--accent-green);">15% OFF Applied</strong></div>
+
+          <div style="font-size:0.85rem;color:var(--text-secondary);margin-top:16px;">Total Custom Kit Price:</div>
+          <div class="total-price" id="total-custom-price">₹1,400</div>
+
+          <button class="btn btn-buy" style="width:100%;justify-content:center;font-size:1.05rem;" onclick="orderCustomBundle()">
+            Order Custom Bundle →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    const selected = {
+      brain: { name: 'Arduino UNO R3', price: 450 },
+      chassis: { name: '4WD Acrylic Car Chassis', price: 550 },
+      sensor: { name: 'Ultrasonic + IR Obstacle Suite', price: 350 },
+      power: { name: 'Rechargeable Li-ion + Masterclass', price: 300 }
+    };
+
+    function selectOption(el, category, name, price) {
+      const parent = el.parentElement;
+      parent.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+
+      selected[category] = { name, price };
+      updateSummary();
+    }
+
+    function updateSummary() {
+      document.getElementById('sum-brain').innerText = selected.brain.name;
+      document.getElementById('sum-chassis').innerText = selected.chassis.name;
+      document.getElementById('sum-sensor').innerText = selected.sensor.name;
+      document.getElementById('sum-power').innerText = selected.power.name;
+
+      const subtotal = selected.brain.price + selected.chassis.price + selected.sensor.price + selected.power.price;
+      const discounted = Math.round(subtotal * 0.85);
+      document.getElementById('total-custom-price').innerText = `₹${discounted.toLocaleString()}`;
+    }
+
+    function orderCustomBundle() {
+      const title = `Custom STEM Kit (${selected.brain.name} + ${selected.chassis.name})`;
+      const subtotal = selected.brain.price + selected.chassis.price + selected.sensor.price + selected.power.price;
+      const discounted = Math.round(subtotal * 0.85);
+      
+      openCheckout(title, discounted);
+    }
+  </script>
+</body>
+</html>

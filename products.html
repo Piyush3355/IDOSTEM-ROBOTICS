@@ -16,12 +16,14 @@
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="products.html" class="active">Kits & Products</a></li>
-        <li><a href="services.html">Services</a></li>
+        <li><a href="products.html" class="active">Kits</a></li>
+        <li><a href="configurator.html">Custom Studio</a></li>
+        <li><a href="track.html">Track Order</a></li>
+        <li><a href="learn.html">LMS Portal</a></li>
+        <li><a href="quotation.html">Lab Quote</a></li>
         <li><a href="community.html">Community</a></li>
         <li><a href="careers.html">Careers</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+        <li><a href="products.html" class="nav-cta">Shop Kits →</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
@@ -77,28 +79,28 @@
       <!-- PARENT GUARANTEE BANNER -->
       <div class="parent-guarantee-banner" data-reveal="fade-down">
         <div class="guarantee-item">
-          <div class="guarantee-icon">🚚</div>
+          <div class="guarantee-icon" style="font-size:1.2rem;font-weight:700;color:var(--accent-cyan);">01</div>
           <div class="guarantee-text">
             <h4>Free Pan-India Delivery</h4>
             <p>Dispatched in 24 hours</p>
           </div>
         </div>
         <div class="guarantee-item">
-          <div class="guarantee-icon">📹</div>
+          <div class="guarantee-icon" style="font-size:1.2rem;font-weight:700;color:var(--accent-cyan);">02</div>
           <div class="guarantee-text">
             <h4>Video Course Included</h4>
             <p>Lifetime access link</p>
           </div>
         </div>
         <div class="guarantee-item">
-          <div class="guarantee-icon">🛡️</div>
+          <div class="guarantee-icon" style="font-size:1.2rem;font-weight:700;color:var(--accent-cyan);">03</div>
           <div class="guarantee-text">
             <h4>1-Year Hardware Warranty</h4>
             <p>100% replacement guarantee</p>
           </div>
         </div>
         <div class="guarantee-item">
-          <div class="guarantee-icon">⚡</div>
+          <div class="guarantee-icon" style="font-size:1.2rem;font-weight:700;color:var(--accent-cyan);">04</div>
           <div class="guarantee-text">
             <h4>No Soldering Needed</h4>
             <p>100% safe for kids</p>
@@ -145,18 +147,18 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 IDOSTEM LABS. All rights reserved.</span>
-        <div class="footer-socials"><a href="#">📷</a><a href="#">▶</a><a href="#">in</a><a href="#">𝕏</a></div>
+        <div class="footer-socials"><a href="#">IG</a><a href="#">YT</a><a href="#">LN</a><a href="#">X</a></div>
       </div>
     </div>
   </footer>
 
-  <!-- 🛒 GLOBAL INSTANT CHECKOUT MODAL -->
+  <!-- GLOBAL INSTANT CHECKOUT MODAL -->
   <div class="modal-overlay" id="checkout-modal">
     <div class="modal-box">
       <button class="modal-close" onclick="closeCheckout()">✕</button>
       
       <div style="text-align:center;margin-bottom:24px;">
-        <span class="slide-tag">INSTANT 1-CLICK ORDER</span>
+        <span class="slide-tag">INSTANT ORDER</span>
         <h3 id="modal-kit-title" style="margin-top:6px;">RoboCar Pro Smart Autonomous Kit</h3>
         <div style="font-size:1.6rem;font-weight:900;color:var(--accent-cyan);font-family:var(--font-mono);margin-top:4px;" id="modal-kit-price">₹2,999</div>
         <p style="font-size:0.85rem;color:var(--accent-green);margin-top:2px;">✓ Free Express Delivery Pan-India • HD Video Course Included</p>
@@ -187,14 +189,14 @@
         <div class="form-group">
           <label>SELECT PAYMENT METHOD</label>
           <div class="payment-options">
-            <div class="payment-chip selected" onclick="selectPayment(this)">📱 UPI / GPay / PhonePe</div>
-            <div class="payment-chip" onclick="selectPayment(this)">💳 Card / Netbanking</div>
-            <div class="payment-chip" onclick="selectPayment(this)">💵 Cash on Delivery (COD)</div>
+            <div class="payment-chip selected" onclick="selectPayment(this)">UPI / GPay / PhonePe</div>
+            <div class="payment-chip" onclick="selectPayment(this)">Card / Netbanking</div>
+            <div class="payment-chip" onclick="selectPayment(this)">Cash on Delivery</div>
           </div>
         </div>
 
         <button type="submit" class="btn btn-buy" style="width:100%;justify-content:center;padding:16px;font-size:1.1rem;margin-top:10px;">
-          🚀 Confirm & Complete Order →
+          Confirm & Complete Order →
         </button>
       </form>
     </div>

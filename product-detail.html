@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — IDOSTEM LABS</title>
+  <meta name="description" content="Detailed specs, curriculum, customer reviews and instant order for IDOSTEM DIY Robotics Kits.">
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    /* ───── FLIPKART-STYLE PRODUCT DETAIL PAGE STYLES ───── */
+    .breadcrumb-bar {
+      padding: 16px 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--glass-border);
+      margin-top: 70px;
+    }
+    .breadcrumb-bar a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition-fast);
+    }
+    .breadcrumb-bar a:hover {
+      color: var(--accent-cyan);
+    }
+    .breadcrumb-bar span {
+      margin: 0 8px;
+      opacity: 0.5;
+    }
+
+    .product-detail-layout {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 40px;
+      align-items: start;
+      margin-top: 30px;
+    }
+
+    /* LEFT GALLERY STAGE */
+    .gallery-container {
+      position: sticky;
+      top: 90px;
+    }
+    .gallery-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 380px;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .gallery-stage:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-thumbnails {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .thumb-btn {
+      width: 76px;
+      height: 76px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--bg-card);
+      cursor: pointer;
+      padding: 6px;
+      transition: var(--transition-fast);
+    }
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .thumb-btn.active, .thumb-btn:hover {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+    }
+
+    .gallery-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .gallery-actions .btn {
+      padding: 16px;
+      font-size: 1rem;
+      justify-content: center;
+    }
+
+    /* RIGHT INFO CONTAINER */
+    .product-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .detail-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 4px 12px;
+      border-radius: 50px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      width: fit-content;
+    }
+
+    .product-title {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    /* RATINGS BAR */
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .rating-badge {
+      background: var(--accent-green);
+      color: #fff;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .rating-count {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    /* PRICE BOX */
+    .price-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .main-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .current-price {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+    }
+    .original-mrp {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+    }
+    .discount-tag {
+      color: var(--accent-green);
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .tax-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* BANK OFFERS BOX */
+    .offers-box {
+      border: 1px dashed rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.04);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+    .offers-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .offer-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .offer-item:last-child { margin-bottom: 0; }
+    .offer-tag {
+      color: var(--accent-green);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* PINCODE CHECKER */
+    .pincode-box {
+      display: flex;
+      gap: 10px;
+      max-width: 380px;
+      margin-top: 6px;
+    }
+    .pincode-box input {
+      flex: 1;
+      padding: 10px 14px;
+      background: var(--bg-primary);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      outline: none;
+      font-size: 0.9rem;
+    }
+    .pincode-box input:focus {
+      border-color: var(--accent-cyan);
+    }
+    .pincode-result {
+      font-size: 0.85rem;
+      color: var(--accent-green);
+      margin-top: 6px;
+      display: none;
+    }
+
+    /* KEY HIGHLIGHTS GRID */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .highlight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .highlight-card .check {
+      color: var(--accent-cyan);
+      font-weight: 800;
+    }
+
+    /* TABS SECTION */
+    .detail-tabs-section {
+      margin-top: 60px;
+    }
+    .tab-headers {
+      display: flex;
+      gap: 16px;
+      border-bottom: 1px solid var(--glass-border);
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 12px 20px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition-fast);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      color: var(--accent-cyan);
+      border-bottom-color: var(--accent-cyan);
+    }
+
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* SPECS TABLE */
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .specs-table tr {
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .specs-table td {
+      padding: 14px 18px;
+      font-size: 0.92rem;
+    }
+    .specs-table td:first-child {
+      color: var(--text-secondary);
+      width: 30%;
+      font-weight: 600;
+    }
+
+    /* CURRICULUM SYLLABUS LIST */
+    .syllabus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .syllabus-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+    }
+    .syllabus-card h4 {
+      color: var(--accent-cyan);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    /* REVIEWS SECTION */
+    .reviews-overview {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+    .big-score-box {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--glass-border);
+      padding-right: 20px;
+    }
+    .score-num {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .score-stars {
+      color: var(--accent-orange);
+      font-size: 1.2rem;
+      margin: 8px 0;
+    }
+
+    .bars-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: center;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent-cyan);
+      border-radius: 4px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .review-item {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .review-badge {
+      background: var(--accent-green);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .review-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .review-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .product-detail-layout {
+        grid-template-columns: 1fr;
+      }
+      .gallery-container {
+        position: static;
+      }
+      .reviews-overview {
+        grid-template-columns: 1fr;
+      }
+      .big-score-box {
+        border-right: none;
+        border-bottom: 1px solid var(--glass-border);
+        padding-bottom: 20px;
+        padding-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-dot"></div>
+        IDO<span>STEM</span> Labs
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Kits &amp; Products</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="products.html" class="nav-cta">Shop Kits →</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="container">
+    <div class="breadcrumb-bar">
+      <a href="index.html">Home</a> <span>/</span>
+      <a href="products.html">Kits &amp; Products</a> <span>/</span>
+      <span id="breadcrumb-category">Robotics</span> <span>/</span>
+      <span id="breadcrumb-title" style="color:var(--text-primary);font-weight:600;">Product Loading...</span>
+    </div>
+  </div>
+
+  <!-- MAIN PRODUCT LAYOUT -->
+  <main class="container" style="padding-bottom:80px;">
+    <div class="product-detail-layout">
+
+      <!-- LEFT: GALLERY & BUY BUTTONS -->
+      <div class="gallery-container">
+        <div class="gallery-stage">
+          <img id="main-product-img" src="assets/images/prod_arduino_uno.png" alt="Product Image">
+        </div>
+        <div class="gallery-thumbnails" id="gallery-thumbs">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="gallery-actions">
+          <button class="btn btn-secondary" id="detail-add-cart" style="border-color:var(--accent-cyan);color:var(--accent-cyan);">Add to Cart</button>
+          <button class="btn btn-buy" id="detail-buy-now">Buy Now →</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: DETAILS & PRICING -->
+      <div class="product-info-col">
+        <div class="detail-tag" id="detail-tag">BESTSELLER • CLASS 6–10</div>
+        
+        <h1 class="product-title" id="detail-title">Loading Product...</h1>
+
+        <div class="rating-row">
+          <div class="rating-badge">★ 4.9</div>
+          <div class="rating-count">1,248 Ratings &amp; 340 Reviews • Verified IDOSTEM Buyers</div>
+        </div>
+
+        <!-- PRICE BOX -->
+        <div class="price-box">
+          <div class="main-price-row">
+            <div class="current-price" id="detail-price">₹0</div>
+            <div class="original-mrp" id="detail-mrp">₹0</div>
+            <div class="discount-tag" id="detail-discount">0% OFF</div>
+          </div>
+          <div class="tax-note">Inclusive of all taxes • FreePan-India Shipping Included</div>
+        </div>
+
+        <!-- BANK & SPECIAL OFFERS -->
+        <div class="offers-box">
+          <div class="offers-title">Available Offers</div>
+          <div class="offer-item">
+            <span class="offer-tag">Bank Offer</span>
+            <span>Get 10% Instant Discount on HDFC Bank Credit &amp; Debit Cards.</span>
+          </div>
+          <div class="offer-item">
+            <span class="offer-tag">Special Price</span>
+            <span>Get Extra ₹200 off on first STEM kit order with code <strong>STEMFIRST</strong>.</span>
+          </div>
+          <div class="offer-item">
+            <span class="offer-tag">Free Bonus</span>
+            <span>Includes 15+ HD Video Tutorials &amp; Lifetime Curriculum Access Key.</span>
+          </div>
+        </div>
+
+        <!-- DELIVERY PINCODE CHECKER -->
+        <div>
+          <div style="font-size:0.9rem;font-weight:700;margin-bottom:8px;color:var(--text-primary);">DELIVERY &amp; SERVICES</div>
+          <div class="pincode-box">
+            <input type="text" id="pincode-input" placeholder="Enter Delivery Pincode" maxlength="6">
+            <button class="btn btn-secondary" onclick="checkPincode()">Check</button>
+          </div>
+          <div class="pincode-result" id="pincode-result">✓ Express Delivery Available by Tomorrow | Free Shipping</div>
+        </div>
+
+        <!-- KEY HIGHLIGHTS -->
+        <div>
+          <div style="font-size:0.95rem;font-weight:700;margin-bottom:12px;">Key Specifications &amp; Features</div>
+          <div class="highlights-grid" id="detail-highlights">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS: TECHNICAL SPECS & SYLLABUS -->
+    <div class="detail-tabs-section">
+      <div class="tab-headers">
+        <button class="tab-btn active" onclick="switchTab('specs', this)">Technical Specifications</button>
+        <button class="tab-btn" onclick="switchTab('syllabus', this)">Course &amp; Project Syllabus</button>
+        <button class="tab-btn" onclick="switchTab('reviews', this)">Ratings &amp; Reviews (340)</button>
+      </div>
+
+      <!-- SPECS TAB -->
+      <div class="tab-content active" id="tab-specs">
+        <div class="glass-card">
+          <table class="specs-table" id="specs-table-body">
+            <!-- Dynamic Specs -->
+          </table>
+        </div>
+      </div>
+
+      <!-- SYLLABUS TAB -->
+      <div class="tab-content" id="tab-syllabus">
+        <div class="syllabus-list">
+          <div class="syllabus-card">
+            <h4>Module 1: Unboxing &amp; Hardware Safety</h4>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">Understanding microcontroller pinouts, power rails, breadboard wiring, and electrostatic safety precautions.</p>
+          </div>
+          <div class="syllabus-card">
+            <h4>Module 2: Sensors &amp; Actuators Integration</h4>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">Reading analog/digital signals from ultrasonic distance sensors, IR line sensors, light sensors, and driving BO motors.</p>
+          </div>
+          <div class="syllabus-card">
+            <h4>Module 3: Embedded Programming Fundamentals</h4>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">Writing C++ / Arduino logic routines: loops, conditional state machines, PWM motor control, and serial debugging.</p>
+          </div>
+          <div class="syllabus-card">
+            <h4>Module 4: Autonomous &amp; Wireless Control</h4>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">Building obstacle avoidance navigation, Bluetooth mobile app control, and PID trajectory tracking algorithms.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS TAB -->
+      <div class="tab-content" id="tab-reviews">
+        <div class="reviews-overview">
+          <div class="big-score-box">
+            <div class="score-num">4.9</div>
+            <div class="score-stars">★★★★★</div>
+            <div style="font-size:0.85rem;color:var(--text-secondary);">1,248 Verified Ratings</div>
+          </div>
+          <div class="bars-column">
+            <div class="bar-row"><span>5 ★</span><div class="bar-track"><div class="bar-fill" style="width:88%;"></div></div><span>88%</span></div>
+            <div class="bar-row"><span>4 ★</span><div class="bar-track"><div class="bar-fill" style="width:9%;"></div></div><span>9%</span></div>
+            <div class="bar-row"><span>3 ★</span><div class="bar-track"><div class="bar-fill" style="width:2%;"></div></div><span>2%</span></div>
+            <div class="bar-row"><span>2 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%;"></div></div><span>1%</span></div>
+            <div class="bar-row"><span>1 ★</span><div class="bar-track"><div class="bar-fill" style="width:0%;"></div></div><span>0%</span></div>
+          </div>
+        </div>
+
+        <div class="review-list">
+          <div class="review-item">
+            <div class="review-header">
+              <span class="review-badge">★ 5.0</span>
+              <span class="review-title">Best STEM Kit for my 8th grade son!</span>
+            </div>
+            <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6;">The step-by-step video masterclass made assembly so easy. My son built the obstacle avoiding RoboCar in just 2 hours without any soldering. Highly recommended for parents seeking productive hands-on learning!</p>
+            <div class="review-meta">Rajesh Sharma (Parent, Bengaluru) • Verified Buyer • 3 Days Ago</div>
+          </div>
+
+          <div class="review-item">
+            <div class="review-header">
+              <span class="review-badge">★ 5.0</span>
+              <span class="review-title">Awesome quality components &amp; curriculum</span>
+            </div>
+            <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6;">Purchased 15 kits for our school robotics club. All components are high grade, plug-and-play wiring is super safe, and the Arduino C++ documentation is crystal clear.</p>
+            <div class="review-meta">Dr. Anita Roy (Robotics Instructor, Delhi) • Verified Institution • 1 Week Ago</div>
+          </div>
+
+          <div class="review-item">
+            <div class="review-header">
+              <span class="review-badge">★ 4.8</span>
+              <span class="review-title">Great college project kit with full code support</span>
+            </div>
+            <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6;">Components worked straight out of the box. Delivery was super fast within 48 hours. The customer support team helped answer my sensor calibration questions via WhatsApp!</p>
+            <div class="review-meta">Vikram Patel (B.Tech Student, Pune) • Verified Buyer • 2 Weeks Ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELATED PRODUCTS -->
+    <div style="margin-top:70px;">
+      <div class="section-header" style="text-align:left;margin-bottom:30px;">
+        <span class="section-tag">COMPLEMENTARY KITS</span>
+        <h2>Frequently Bought <span class="gradient-text">Together</span></h2>
+      </div>
+      <div class="products-grid" id="related-products-grid">
+        <!-- Dynamic Related Cards -->
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col" style="grid-column: span 2;">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-dot"></div>
+            IDO<span>STEM</span> Labs
+          </a>
+          <p style="margin-top:14px;">Empowering schools, parents, and students with world-class hands-on robotics hardware kits &amp; curriculum.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">Kits &amp; Products</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul>
+            <li><a href="mailto:info@idostemlabs.com">info@idostemlabs.com</a></li>
+            <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 IDOSTEM LABS. All rights reserved.</span>
+        <div class="footer-socials"><a href="#">IG</a><a href="#">YT</a><a href="#">LN</a><a href="#">X</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GLOBAL INSTANT CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+      
+      <div style="text-align:center;margin-bottom:24px;">
+        <span class="slide-tag">INSTANT ORDER</span>
+        <h3 id="modal-kit-title" style="margin-top:6px;">RoboCar Pro Smart Autonomous Kit</h3>
+        <div style="font-size:1.6rem;font-weight:900;color:var(--accent-cyan);font-family:var(--font-mono);margin-top:4px;" id="modal-kit-price">₹2,999</div>
+        <p style="font-size:0.85rem;color:var(--accent-green);margin-top:2px;">✓ Free Express Delivery Pan-India • HD Video Course Included</p>
+      </div>
+
+      <form onsubmit="handleOrderSubmit(event)">
+        <div class="form-group">
+          <label for="parent-name">STUDENT / PARENT NAME *</label>
+          <input type="text" id="parent-name" placeholder="Enter full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="parent-phone">WHATSAPP / PHONE NUMBER *</label>
+          <input type="tel" id="parent-phone" placeholder="+91 98765 43210" required>
+        </div>
+
+        <div class="form-group">
+          <label for="delivery-address">DELIVERY ADDRESS &amp; PINCODE *</label>
+          <textarea id="delivery-address" rows="2" placeholder="House/Flat No., Building, Street, City & Pincode" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>SELECT PAYMENT METHOD</label>
+          <div class="payment-options">
+            <div class="payment-chip selected" onclick="selectPayment(this)">UPI / GPay / PhonePe</div>
+            <div class="payment-chip" onclick="selectPayment(this)">Card / Netbanking</div>
+            <div class="payment-chip" onclick="selectPayment(this)">Cash on Delivery</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-buy" style="width:100%;justify-content:center;font-size:1.1rem;padding:16px;margin-top:10px;">
+          Confirm &amp; Complete Order →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product-detail.js"></script>
+</body>
+</html>

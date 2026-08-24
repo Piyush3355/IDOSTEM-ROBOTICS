@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Kit Finder Quiz — IDOSTEM LABS</title>
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      max-width: 650px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .quiz-step { display: none; }
+    .quiz-step.active { display: block; }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .q-opt {
+      background: var(--bg-primary);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: var(--transition-fast);
+    }
+    .q-opt:hover {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-dot"></div>IDO<span>STEM</span> Labs</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Kits &amp; Products</a></li>
+        <li><a href="configurator.html">Custom Kit Studio</a></li>
+        <li><a href="track.html">Track Order</a></li>
+        <li><a href="learn.html">LMS Portal</a></li>
+        <li><a href="quotation.html">Lab Quote</a></li>
+      </ul>
+      <a href="products.html" class="nav-cta">Shop Kits →</a>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top:110px;padding-bottom:80px;">
+    <div class="quiz-card">
+      <span class="section-tag">30-SECOND SMART FINDER</span>
+      
+      <!-- STEP 1 -->
+      <div class="quiz-step active" id="step-1">
+        <h2>What is the student's age or grade level?</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px;">We tailor kits according to cognitive stage &amp; safety level.</p>
+        <div class="quiz-options">
+          <div class="q-opt" onclick="nextStep(2, 'age', 'junior')">Class 5–7 (Age 10–12)</div>
+          <div class="q-opt" onclick="nextStep(2, 'age', 'middle')">Class 8–10 (Age 13–15)</div>
+          <div class="q-opt" onclick="nextStep(2, 'age', 'senior')">Class 11–12 (Age 16–18)</div>
+          <div class="q-opt" onclick="nextStep(2, 'age', 'college')">College / B.Tech Student</div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="quiz-step" id="step-2">
+        <h2>What is your current coding experience?</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px;">Select the programming language you are comfortable with.</p>
+        <div class="quiz-options">
+          <div class="q-opt" onclick="nextStep(3, 'exp', 'none')">Total Beginner (No Coding)</div>
+          <div class="q-opt" onclick="nextStep(3, 'exp', 'block')">Block Coding (Scratch / Tinkercad)</div>
+          <div class="q-opt" onclick="nextStep(3, 'exp', 'cpp')">Arduino C / C++ Basics</div>
+          <div class="q-opt" onclick="nextStep(3, 'exp', 'python')">Python / Advanced ROS</div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="quiz-step" id="step-3">
+        <h2>Which project area excites you most?</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px;">Choose your primary area of interest.</p>
+        <div class="quiz-options">
+          <div class="q-opt" onclick="showResult('robocar')">Smart Autonomous Cars</div>
+          <div class="q-opt" onclick="showResult('drone')">Drones &amp; Aerial Flight</div>
+          <div class="q-opt" onclick="showResult('arm')">Robotic Arms &amp; Automation</div>
+          <div class="q-opt" onclick="showResult('arduino')">Sensors &amp; Electronics Basics</div>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="quiz-step" id="step-result">
+        <span class="slide-tag" style="background:rgba(34,197,94,0.15);color:var(--accent-green);">100% MATCH FOUND FOR YOU</span>
+        <h2 style="margin-top:10px;" id="res-title">Smart RoboCar Kit — 4WD</h2>
+        <p id="res-desc" style="color:var(--text-secondary);margin:10px 0 20px;">The best match for your age and interest level! Includes 4WD chassis, ultrasonic obstacle avoidance, Bluetooth app control, and no soldering required.</p>
+        <a id="res-btn" href="product-detail.html?id=4" class="btn btn-buy" style="width:100%;justify-content:center;font-size:1.05rem;">View Recommended Product Details →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const userChoice = {};
+
+    function nextStep(stepNum, key, value) {
+      userChoice[key] = value;
+      document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+      document.getElementById(`step-${stepNum}`).classList.add('active');
+    }
+
+    function showResult(interest) {
+      document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step-result').classList.add('active');
+
+      if (interest === 'drone') {
+        document.getElementById('res-title').innerText = "Mini Quadcopter Drone Kit";
+        document.getElementById('res-desc').innerText = "Build your own quadcopter with flight controller, 2.4GHz transmitter, and safety propeller guards.";
+        document.getElementById('res-btn').href = "product-detail.html?id=10";
+      } else if (interest === 'arm') {
+        document.getElementById('res-title').innerText = "4-DOF Robot Arm Kit";
+        document.getElementById('res-desc').innerText = "4-axis robotic arm with servo motors, joystick controller, and laser-cut acrylic frame.";
+        document.getElementById('res-btn').href = "product-detail.html?id=13";
+      } else if (interest === 'arduino') {
+        document.getElementById('res-title').innerText = "Arduino UNO Starter Kit — Basic";
+        document.getElementById('res-desc').innerText = "Arduino UNO R3, breadboard, 30+ components and 15 step-by-step beginner experiments.";
+        document.getElementById('res-btn').href = "product-detail.html?id=1";
+      }
+    }
+  </script>
+</body>
+</html>

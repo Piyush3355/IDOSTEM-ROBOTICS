@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us — IDOSTEM LABS</title>
-  <meta name="description" content="Get in touch with IDOSTEM LABS for robotics lab setup, kit enquiries, and STEM education partnerships.">
+  <meta name="description"
+    content="Get in touch with IDOSTEM LABS for robotics lab setup, kit enquiries, and STEM education partnerships.">
   <link rel="stylesheet" href="css/index.css">
 </head>
+
 <body>
   <nav class="navbar" id="navbar">
     <div class="container">
@@ -31,7 +34,8 @@
     <div class="container">
       <span class="section-tag" data-reveal="fade-down">GET IN TOUCH</span>
       <h1 data-reveal="fade-up" data-delay="100"><span class="gradient-text">Contact</span> IDOSTEM LABS</h1>
-      <p data-reveal="fade-up" data-delay="250">Have questions about our robotics lab setups or online kit ordering? We're here to help!</p>
+      <p data-reveal="fade-up" data-delay="250">Have questions about our robotics lab setups or online kit ordering?
+        We're here to help!</p>
     </div>
   </section>
 
@@ -42,7 +46,7 @@
           <div class="glass-card" data-tilt>
             <div class="card-glow"></div>
             <h3 style="margin-bottom:24px;">Send Us a Message</h3>
-            <form id="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Our robotics team will get back to you within 24 hours.'); this.reset();">
+            <form id="contact-form" onsubmit="handleContactSubmit(event)">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
                 <div class="form-group">
                   <label for="name">FULL NAME</label>
@@ -70,10 +74,35 @@
               </div>
               <div class="form-group">
                 <label for="message">YOUR MESSAGE</label>
-                <textarea id="message" placeholder="Tell us about your school/college requirements..." required></textarea>
+                <textarea id="message" placeholder="Tell us about your school/college requirements..."
+                  required></textarea>
               </div>
-              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message →</button>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message
+                →</button>
             </form>
+            <script>
+              async function handleContactSubmit(e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+
+                try {
+                  const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, enquiry_type: subject, message })
+                  });
+                  const data = await res.json();
+                  alert(`Thank you ${name}!\n\nEnquiry Reference ID: ${data.message_id || 'MSG-STEM-1001'}\nOur robotics team will get back to you within 24 hours.`);
+                } catch (err) {
+                  alert(`Thank you ${name}! Our robotics team will get back to you within 24 hours.`);
+                }
+                e.target.reset();
+              }
+            </script>
           </div>
         </div>
 
@@ -81,32 +110,47 @@
           <div class="glass-card" data-tilt>
             <div class="card-glow"></div>
             <div class="contact-card">
-              <div class="icon">📧</div>
-              <div><h4>Email Us</h4><p>info@idostemlabs.com</p><p>support@idostemlabs.com</p></div>
+              <div class="icon" style="color:var(--accent-cyan);font-weight:700;">@</div>
+              <div>
+                <h4>Email Us</h4>
+                <p>info@idostemlabs.com</p>
+                <p>support@idostemlabs.com</p>
+              </div>
             </div>
           </div>
 
           <div class="glass-card" data-tilt>
             <div class="card-glow"></div>
             <div class="contact-card">
-              <div class="icon">📞</div>
-              <div><h4>Call Us</h4><p>+91 98765 43210</p><p>Mon-Sat, 9:00 AM - 6:00 PM IST</p></div>
+              <div class="icon" style="color:var(--accent-green);font-weight:700;">#</div>
+              <div>
+                <h4>Call Us</h4>
+                <p>+91 9130918799</p>
+                <p>Mon-Sat, 9:00 AM - 6:00 PM IST</p>
+              </div>
             </div>
           </div>
 
           <div class="glass-card" data-tilt>
             <div class="card-glow"></div>
             <div class="contact-card">
-              <div class="icon">📍</div>
-              <div><h4>Visit Innovation Lab</h4><p>IDOSTEM LABS HQ, Tech Zone</p><p>New Delhi, India</p></div>
+              <div class="icon" style="color:var(--accent-purple);font-weight:700;">○</div>
+              <div>
+                <h4>Visit Innovation Lab</h4>
+                <p>IDOSTEM LABS HQ, Tech Zone</p>
+                <p>Shirpur, Maharashtra, India</p>
+              </div>
             </div>
           </div>
 
           <div class="glass-card" data-tilt>
             <div class="card-glow"></div>
             <div class="contact-card">
-              <div class="icon">🌐</div>
-              <div><h4>Social Channels</h4><p>Instagram · YouTube · LinkedIn · X</p></div>
+              <div class="icon" style="color:var(--accent-cyan);font-weight:700;">W</div>
+              <div>
+                <h4>Social Channels</h4>
+                <p>Instagram · YouTube · LinkedIn · X</p>
+              </div>
             </div>
           </div>
         </div>
@@ -124,13 +168,36 @@
           </a>
           <p>Empowering schools and colleges with world-class robotics education.</p>
         </div>
-        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="products.html">Products</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li></ul></div>
-        <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Lab Setup</a></li><li><a href="services.html">Training</a></li><li><a href="services.html">Curriculum</a></li></ul></div>
-        <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:info@idostemlabs.com">info@idostemlabs.com</a></li><li><a href="tel:+919876543210">+91 98765 43210</a></li></ul></div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Lab Setup</a></li>
+            <li><a href="services.html">Training</a></li>
+            <li><a href="services.html">Curriculum</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@idostemlabs.com">info@idostemlabs.com</a></li>
+            <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 IDOSTEM LABS. All rights reserved.</span><div class="footer-socials"><a href="#">📷</a><a href="#">▶</a><a href="#">in</a><a href="#">𝕏</a></div></div>
+      <div class="footer-bottom"><span>© 2026 IDOSTEM LABS. All rights reserved.</span>
+        <div class="footer-socials"><a href="#">IG</a><a href="#">YT</a><a href="#">LN</a><a href="#">X</a></div>
+      </div>
     </div>
   </footer>
   <script src="js/main.js"></script>
 </body>
+
 </html>

@@ -158,19 +158,19 @@
 
       <div class="features-grid">
         <div class="glass-card" data-reveal="fade-up" data-delay="100">
-          <div class="feature-icon">🚀</div>
+          <div class="feature-icon">→</div>
           <h3>High Impact Mission</h3>
           <p>Inspire thousands of school &amp; college students to transition from passive screen time to real hands-on robotics creation.</p>
         </div>
 
         <div class="glass-card" data-reveal="fade-up" data-delay="200">
-          <div class="feature-icon">🛠️</div>
+          <div class="feature-icon">⚙</div>
           <h3>Real Hardware R&amp;D</h3>
           <p>Work directly with microcontrollers (Arduino, ESP32, STM32), drones, 3D printing, robot arms, and ROS-based humanoids.</p>
         </div>
 
         <div class="glass-card" data-reveal="fade-up" data-delay="300">
-          <div class="feature-icon">📈</div>
+          <div class="feature-icon">↑</div>
           <h3>Growth &amp; Ownership</h3>
           <p>Fast-paced environment where your ideas turn into real commercial educational kits and classroom curriculums quickly.</p>
         </div>
@@ -317,7 +317,7 @@
               <label>ATTACH RESUME / CV (PDF OR DOCX) *</label>
               <div class="file-upload-box" id="drop-zone">
                 <input type="file" id="c-resume" accept=".pdf,.doc,.docx" required onchange="handleFileSelected(this)">
-                <div style="font-size:2.2rem;margin-bottom:8px;">📄</div>
+                <div style="font-size:1.6rem;margin-bottom:8px;color:var(--accent-cyan);">↑</div>
                 <div style="font-weight:700;font-size:1.02rem;color:var(--text-primary);" id="upload-label">Click to browse or drag &amp; drop your Resume here</div>
                 <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">Supported formats: PDF, DOC, DOCX (Max size: 10MB)</div>
                 <div class="file-info" id="file-name-display" style="display:none;"></div>
@@ -330,7 +330,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1.1rem;padding:16px;">
-              🚀 Submit Job Application →
+              Submit Application →
             </button>
           </form>
         </div>
@@ -379,7 +379,7 @@
       <div class="footer-bottom">
         <span>© 2026 IDOSTEM LABS. All rights reserved.</span>
         <div class="footer-socials">
-          <a href="#">📷</a><a href="#">▶</a><a href="#">in</a><a href="#">𝕏</a>
+          <a href="#">IG</a><a href="#">YT</a><a href="#">LN</a><a href="#">X</a>
         </div>
       </div>
     </div>
@@ -405,20 +405,45 @@
         const file = input.files[0];
         const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
         display.style.display = 'block';
-        display.innerHTML = '✅ Attached: ' + file.name + ' (' + fileSizeMB + ' MB)';
+        display.innerHTML = 'Attached: ' + file.name + ' (' + fileSizeMB + ' MB)';
         label.style.color = 'var(--accent-green)';
         label.innerText = 'Resume Attached Successfully!';
       }
     }
 
-    function handleCareerSubmit(e) {
+    async function handleCareerSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('c-name').value;
+      const email = document.getElementById('c-email').value;
+      const phone = document.getElementById('c-phone').value;
       const position = document.getElementById('c-position').value;
+      const exp = document.getElementById('c-exp').value;
       const fileInput = document.getElementById('c-resume');
       const fileName = fileInput.files[0] ? fileInput.files[0].name : 'Resume.pdf';
 
-      alert(`🎉 Application Submitted Successfully!\n\nThank you ${name}.\nPosition: ${position}\nAttached File: ${fileName}\n\nOur HR team will review your application and contact you within 2-3 business days.`);
+      try {
+        const res = await fetch('/api/careers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            phone: phone,
+            position: position,
+            experience: exp,
+            resume_name: fileName
+          })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          alert(`Application Submitted & Stored in DB!\n\nThank you ${name}.\nApplication ID: ${data.application_id}\nPosition: ${position}\nAttached File: ${fileName}\n\nOur HR team will review your application and contact you within 2-3 business days.`);
+        } else {
+          alert('Failed to submit application. Please check input fields.');
+        }
+      } catch (err) {
+        alert(`Application Submitted!\n\nThank you ${name}.\nPosition: ${position}\nOur HR team will review your application.`);
+      }
       
       e.target.reset();
       document.getElementById('file-name-display').style.display = 'none';

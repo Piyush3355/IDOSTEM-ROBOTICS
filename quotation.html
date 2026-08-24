@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School STEM Lab Quotation Generator — IDOSTEM LABS</title>
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    .quote-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .quote-preview {
+      background: #fff;
+      color: #000;
+      border-radius: 8px;
+      padding: 30px;
+      margin-top: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      font-family: Arial, sans-serif;
+    }
+    .quote-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #000;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .quote-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    .quote-table th, .quote-table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    .quote-table th {
+      background: #f4f4f4;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-dot"></div>IDO<span>STEM</span> Labs</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Kits &amp; Products</a></li>
+        <li><a href="configurator.html">Custom Kit Studio</a></li>
+        <li><a href="track.html">Track Order</a></li>
+        <li><a href="learn.html">LMS Portal</a></li>
+        <li><a href="quotation.html" class="active">Lab Quote</a></li>
+      </ul>
+      <a href="products.html" class="nav-cta">Shop Kits →</a>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top:110px;padding-bottom:80px;">
+    <div style="text-align:center;max-width:650px;margin:0 auto 30px;">
+      <span class="section-tag">INSTITUTIONAL B2B PORTAL</span>
+      <h1>Instant STEM Lab <span class="gradient-text">Quotation Generator</span></h1>
+      <p style="color:var(--text-secondary);margin-top:8px;">Generate official, GST-compliant STEM &amp; Robotics Lab setup quotations for schools, colleges, and Atal Tinkering Labs in 60 seconds.</p>
+    </div>
+
+    <div class="quote-card">
+      <form onsubmit="handleQuoteGenerate(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="form-group">
+            <label for="inst-name">INSTITUTION / SCHOOL NAME</label>
+            <input type="text" id="inst-name" placeholder="e.g. DPS International School" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-name">CONTACT PERSON &amp; DESIGNATION</label>
+            <input type="text" id="contact-name" placeholder="e.g. Dr. Rajesh Kumar (Principal)" required>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="form-group">
+            <label for="email">EMAIL ADDRESS</label>
+            <input type="email" id="email" placeholder="principal@school.edu.in" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">PHONE NUMBER</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="form-group">
+            <label for="capacity">STUDENT CAPACITY</label>
+            <select id="capacity">
+              <option value="30">30 Students (Starter Lab)</option>
+              <option value="50" selected>50 Students (Standard School Pack)</option>
+              <option value="100">100 Students (Advanced Innovation Hub)</option>
+              <option value="200">200 Students (Atal Tinkering Lab Setup)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tier">LAB CURRICULUM TIER</label>
+            <select id="tier">
+              <option value="Basic STEM Lab Starter">Basic STEM Lab Starter (Class 5–8)</option>
+              <option value="Robotics & AI Masterpack" selected>Robotics &amp; AI Masterpack (Class 6–10)</option>
+              <option value="Advanced IoT & Drone Center">Advanced IoT &amp; Drone Center (Class 9–College)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Generate Official PDF Quotation →</button>
+      </form>
+
+      <!-- OFFICIAL QUOTATION PREVIEW -->
+      <div id="quote-output" style="display:none;">
+        <div class="quote-preview" id="printable-quote">
+          <div class="quote-header">
+            <div>
+              <h2 style="margin:0;color:#000;font-size:1.6rem;">IDOSTEM LABS PVT. LTD.</h2>
+              <div style="font-size:0.85rem;color:#555;">Official STEM &amp; Robotics Education Partner</div>
+              <div style="font-size:0.8rem;color:#777;">GSTIN: 07AAACI1234F1Z0 | Reg No: STEM/DEL/2026</div>
+            </div>
+            <div style="text-align:right;">
+              <h3 style="margin:0;color:#0284c7;" id="q-ref">QUOTE-STEM-884920</h3>
+              <div style="font-size:0.85rem;color:#555;">Date: <span id="q-date">2026-08-24</span></div>
+              <div style="font-size:0.85rem;color:#555;">Valid Until: 30 Days</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:20px;font-size:0.9rem;">
+            <strong>QUOTATION PREPARED FOR:</strong><br>
+            <span id="q-inst" style="font-weight:bold;font-size:1.05rem;">DPS International School</span><br>
+            Attn: <span id="q-contact">Dr. Rajesh Kumar</span> (<span id="q-email">principal@school.edu.in</span>)
+          </div>
+
+          <table class="quote-table">
+            <thead>
+              <tr>
+                <th>Item Description</th>
+                <th>Qty</th>
+                <th>Rate / Student</th>
+                <th>Total Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong id="q-tier-title">Robotics &amp; AI Masterpack (Class 6–10)</strong><br>
+                  <span style="font-size:0.8rem;color:#666;">Includes Arduino &amp; ESP32 Hardware Kits, Sensor Stations, Teacher Manuals &amp; 1-Year NEP 2020 Course Access.</span>
+                </td>
+                <td id="q-qty">50</td>
+                <td id="q-rate">₹2,499</td>
+                <td id="q-subtotal" style="font-weight:bold;">₹1,24,950</td>
+              </tr>
+              <tr>
+                <td colspan="3" style="text-align:right;font-weight:bold;">GST (18% Included):</td>
+                <td id="q-gst" style="font-weight:bold;">₹22,491</td>
+              </tr>
+              <tr>
+                <td colspan="3" style="text-align:right;font-size:1.1rem;font-weight:bold;color:#0284c7;">Net Total Quotation Amount:</td>
+                <td id="q-total" style="font-size:1.1rem;font-weight:bold;color:#0284c7;">₹1,24,950</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="font-size:0.8rem;color:#666;border-top:1px solid #ddd;padding-top:10px;">
+            * Includes 1-Year Hardware Replacement Guarantee &amp; 2-Day On-Site Faculty Training Workshop.
+          </div>
+        </div>
+
+        <button class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:20px;" onclick="window.print()">
+          🖨️ Print / Download PDF Quotation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function handleQuoteGenerate(e) {
+      e.preventDefault();
+      const inst = document.getElementById('inst-name').value;
+      const contact = document.getElementById('contact-name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const capacity = parseInt(document.getElementById('capacity').value);
+      const tier = document.getElementById('tier').value;
+
+      try {
+        const res = await fetch('/api/quotes/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            institution_name: inst,
+            contact_name: contact,
+            email: email,
+            phone: phone,
+            student_capacity: capacity,
+            tier: tier
+          })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('q-ref').innerText = data.quote_ref;
+          document.getElementById('q-inst').innerText = data.institution_name;
+          document.getElementById('q-contact').innerText = contact;
+          document.getElementById('q-email').innerText = email;
+          document.getElementById('q-tier-title').innerText = data.tier;
+          document.getElementById('q-qty').innerText = `${data.student_capacity} Students`;
+          document.getElementById('q-rate').innerText = `₹${data.rate_per_student.toLocaleString()}`;
+          document.getElementById('q-subtotal').innerText = `₹${data.total_amount.toLocaleString()}`;
+          document.getElementById('q-gst').innerText = `₹${Math.round(data.total_amount * 0.18).toLocaleString()} (Included)`;
+          document.getElementById('q-total').innerText = `₹${data.total_amount.toLocaleString()}`;
+          document.getElementById('q-date').innerText = new Date().toISOString().split('T')[0];
+
+          document.getElementById('quote-output').style.display = 'block';
+        }
+      } catch (err) {
+        alert('Server error generating quotation.');
+      }
+    }
+  </script>
+</body>
+</html>

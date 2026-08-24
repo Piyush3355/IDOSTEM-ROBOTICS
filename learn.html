@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Learning & Masterclass Portal — IDOSTEM LABS</title>
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    .lms-container {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .module-list {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .mod-item {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      margin-bottom: 8px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid transparent;
+      transition: var(--transition-fast);
+    }
+    .mod-item:hover, .mod-item.active {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .mod-item h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .mod-item p { font-size: 0.8rem; color: var(--text-secondary); }
+
+    .video-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .video-placeholder {
+      width: 100%;
+      height: 380px;
+      background: #000;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--glass-border);
+      position: relative;
+      overflow: hidden;
+    }
+    .code-block {
+      background: #0b0f19;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #38bdf8;
+      overflow-x: auto;
+      margin-top: 14px;
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-dot"></div>IDO<span>STEM</span> Labs</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Kits &amp; Products</a></li>
+        <li><a href="configurator.html">Custom Kit Studio</a></li>
+        <li><a href="track.html">Track Order</a></li>
+        <li><a href="learn.html" class="active">LMS Portal</a></li>
+        <li><a href="quotation.html">Lab Quote</a></li>
+      </ul>
+      <a href="products.html" class="nav-cta">Shop Kits →</a>
+    </div>
+  </nav>
+
+  <div class="container" style="margin-top:110px;padding-bottom:80px;">
+    <div style="text-align:center;max-width:650px;margin:0 auto 20px;">
+      <span class="section-tag">STUDENT LMS &amp; MASTERCLASS</span>
+      <h1>Robotics &amp; Coding <span class="gradient-text">Video Portal</span></h1>
+      <p style="color:var(--text-secondary);margin-top:8px;">Access step-by-step HD video masterclasses, circuit wiring diagrams, and Arduino C++ code snippets for your IDOSTEM kits.</p>
+    </div>
+
+    <div class="lms-container">
+      <!-- MODULE SIDEBAR -->
+      <div class="module-list">
+        <h3 style="margin-bottom:16px;font-size:1.1rem;">Course Modules</h3>
+        
+        <div class="mod-item active" onclick="loadModule(0)">
+          <h4>Module 1: Getting Started</h4>
+          <p>Unboxing Arduino, Driver Setup &amp; LED Blink</p>
+        </div>
+
+        <div class="mod-item" onclick="loadModule(1)">
+          <h4>Module 2: Ultrasonic Scanner</h4>
+          <p>Obstacle Distance Measuring &amp; Buzzer Alert</p>
+        </div>
+
+        <div class="mod-item" onclick="loadModule(2)">
+          <h4>Module 3: Motor Driver &amp; 4WD</h4>
+          <p>L298N H-Bridge Motor Control Algorithm</p>
+        </div>
+
+        <div class="mod-item" onclick="loadModule(3)">
+          <h4>Module 4: Bluetooth &amp; App Control</h4>
+          <p>HC-05 Wireless Mobile App Telemetry</p>
+        </div>
+      </div>
+
+      <!-- MAIN VIDEO & CODE STAGE -->
+      <div class="video-stage">
+        <div class="video-placeholder">
+          <div style="font-size:3rem;margin-bottom:10px;">▶</div>
+          <h3 id="video-title">Module 1: Unboxing &amp; Arduino UNO IDE Setup</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem;">HD Interactive Video Masterclass (12 Mins)</p>
+        </div>
+
+        <div style="margin-top:24px;">
+          <h3 id="lesson-heading">Lesson 1.1: Uploading First Arduino Blink Code</h3>
+          <p id="lesson-desc" style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px;line-height:1.6;">
+            Learn how to download Arduino IDE 2.0, select the ATmega328P COM port, and write your first hardware program to toggle Digital Pin 13 LED.
+          </p>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;">
+            <h4 style="color:var(--accent-cyan);font-family:var(--font-mono);">Arduino C++ Code Snippet</h4>
+            <button class="btn btn-secondary" style="padding:4px 12px;font-size:0.8rem;" onclick="copyCode()">Copy Code 📋</button>
+          </div>
+
+          <div class="code-block" id="code-snippet">// IDOSTEM Module 1: LED Blink Code
+void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modules = [
+      {
+        title: "Module 1: Unboxing & Arduino UNO IDE Setup",
+        heading: "Lesson 1.1: Uploading First Arduino Blink Code",
+        desc: "Learn how to download Arduino IDE 2.0, select the ATmega328P COM port, and write your first hardware program to toggle Digital Pin 13 LED.",
+        code: `// IDOSTEM Module 1: LED Blink Code\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}`
+      },
+      {
+        title: "Module 2: Ultrasonic Distance Scanner",
+        heading: "Lesson 2.1: HC-SR04 Trigger & Echo Pulse Measurement",
+        desc: "Measure object distance in centimeters using 40kHz ultrasonic sound bursts and calculate obstacle proximity.",
+        code: `// IDOSTEM Module 2: HC-SR04 Distance Scanner\nconst int trigPin = 9;\nconst int echoPin = 10;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(trigPin, OUTPUT);\n  pinMode(echoPin, INPUT);\n}\n\nvoid loop() {\n  digitalWrite(trigPin, LOW);\n  delayMicroseconds(2);\n  digitalWrite(trigPin, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trigPin, LOW);\n  long duration = pulseIn(echoPin, HIGH);\n  int distance = duration * 0.034 / 2;\n  Serial.print("Distance: ");\n  Serial.println(distance);\n  delay(200);\n}`
+      },
+      {
+        title: "Module 3: L298N Dual Motor Driver Algorithm",
+        heading: "Lesson 3.1: 4WD Robot Car Movement Logic",
+        desc: "Control 4 DC motors using PWM signals for forward, reverse, sharp left/right pivot turns, and speed adjustment.",
+        code: `// IDOSTEM Module 3: 4WD Motor Driver Logic\nint IN1 = 5, IN2 = 6, IN3 = 9, IN4 = 10;\n\nvoid setup() {\n  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);\n  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);\n}\n\nvoid moveForward() {\n  digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);\n  digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);\n}\n\nvoid loop() {\n  moveForward();\n  delay(2000);\n}`
+      },
+      {
+        title: "Module 4: Bluetooth HC-05 Wireless Telemetry",
+        heading: "Lesson 4.1: Pairing Smartphone App via RX/TX UART",
+        desc: "Receive steering commands over Bluetooth serial interface and control your robot car wirelessly from your mobile phone.",
+        code: `// IDOSTEM Module 4: Bluetooth Telemetry\nchar command;\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if(Serial.available() > 0) {\n    command = Serial.read();\n    if(command == 'F') moveForward();\n    else if(command == 'S') stopRobot();\n  }\n}`
+      }
+    ];
+
+    function loadModule(idx) {
+      document.querySelectorAll('.mod-item').forEach((m, i) => {
+        m.classList.toggle('active', i === idx);
+      });
+
+      const m = modules[idx];
+      document.getElementById('video-title').innerText = m.title;
+      document.getElementById('lesson-heading').innerText = m.heading;
+      document.getElementById('lesson-desc').innerText = m.desc;
+      document.getElementById('code-snippet').innerText = m.code;
+    }
+
+    function copyCode() {
+      const code = document.getElementById('code-snippet').innerText;
+      navigator.clipboard.writeText(code);
+      alert('Arduino code copied to clipboard!');
+    }
+  </script>
+</body>
+</html>

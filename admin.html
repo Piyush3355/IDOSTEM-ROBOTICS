@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database Admin Dashboard — IDOSTEM LABS</title>
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 40px 0;
+    }
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .stat-card h3 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+    }
+    .stat-card p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .data-section {
+      margin-bottom: 40px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .data-table th, .data-table td {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .data-table th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+    .status-badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      display: inline-block;
+    }
+    .status-SUCCESS, .status-COD_CONFIRMED { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+    .status-PENDING { background: rgba(245, 158, 11, 0.2); color: var(--accent-orange); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="admin-header">
+      <div>
+        <span class="section-tag">SQLITE DATABASE DASHBOARD</span>
+        <h1 style="margin-top:4px;">IDOSTEM <span class="gradient-text">Database Inspector</span></h1>
+      </div>
+      <a href="index.html" class="btn btn-secondary">← Back to Storefront</a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <h3 id="stat-orders">0</h3>
+        <p>Total Orders</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="stat-applications">0</h3>
+        <p>Job Applications</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="stat-enquiries">0</h3>
+        <p>Customer Messages</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="stat-products">0</h3>
+        <p>Products in DB</p>
+      </div>
+    </div>
+
+    <!-- ORDERS TABLE -->
+    <div class="data-section">
+      <h3>Customer Orders Table (<span style="color:var(--accent-cyan);" id="count-orders">0</span>)</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Item</th>
+              <th>Amount</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-orders">
+            <tr><td colspan="8">Loading database records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- JOB APPLICATIONS TABLE -->
+    <div class="data-section">
+      <h3>Job Applications Table (<span style="color:var(--accent-purple);" id="count-apps">0</span>)</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Applicant Name</th>
+              <th>Email</th>
+              <th>Position</th>
+              <th>Experience</th>
+              <th>Resume File</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-apps">
+            <tr><td colspan="7">Loading applications...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CONTACT MESSAGES TABLE -->
+    <div class="data-section">
+      <h3>Contact Enquiries Table (<span style="color:var(--accent-orange);" id="count-contacts">0</span>)</h3>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Sender Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Enquiry Type</th>
+              <th>Message</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-contacts">
+            <tr><td colspan="7">Loading messages...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadAdminData() {
+      try {
+        const res = await fetch('/api/admin/data');
+        const data = await res.json();
+
+        document.getElementById('stat-orders').innerText = data.total_orders;
+        document.getElementById('stat-applications').innerText = data.total_applications;
+        document.getElementById('stat-enquiries').innerText = data.total_enquiries;
+        document.getElementById('stat-products').innerText = data.total_products;
+
+        document.getElementById('count-orders').innerText = data.total_orders;
+        document.getElementById('count-apps').innerText = data.total_applications;
+        document.getElementById('count-contacts').innerText = data.total_enquiries;
+
+        // Render Orders
+        const tbodyOrders = document.getElementById('tbody-orders');
+        if (data.orders.length === 0) {
+          tbodyOrders.innerHTML = '<tr><td colspan="8" style="text-align:center;">No orders recorded yet. Place an order on the storefront!</td></tr>';
+        } else {
+          tbodyOrders.innerHTML = data.orders.map(o => `
+            <tr>
+              <td style="font-family:var(--font-mono);color:var(--accent-cyan);font-weight:700;">${o.order_id}</td>
+              <td>${o.customer_name}</td>
+              <td>${o.phone}</td>
+              <td>${o.item_name}</td>
+              <td style="font-family:var(--font-mono);color:var(--accent-green);">₹${o.amount}</td>
+              <td>${o.payment_method}</td>
+              <td><span class="status-badge status-${o.payment_status}">${o.payment_status}</span></td>
+              <td>${o.created_at}</td>
+            </tr>
+          `).join('');
+        }
+
+        // Render Careers
+        const tbodyApps = document.getElementById('tbody-apps');
+        if (data.job_applications.length === 0) {
+          tbodyApps.innerHTML = '<tr><td colspan="7" style="text-align:center;">No job applications submitted yet.</td></tr>';
+        } else {
+          tbodyApps.innerHTML = data.job_applications.map(a => `
+            <tr>
+              <td>#${a.id}</td>
+              <td>${a.name}</td>
+              <td>${a.email}</td>
+              <td style="color:var(--accent-purple);">${a.position}</td>
+              <td>${a.experience || 'N/A'}</td>
+              <td>${a.resume_name}</td>
+              <td>${a.created_at}</td>
+            </tr>
+          `).join('');
+        }
+
+        // Render Contacts
+        const tbodyContacts = document.getElementById('tbody-contacts');
+        if (data.contact_messages.length === 0) {
+          tbodyContacts.innerHTML = '<tr><td colspan="7" style="text-align:center;">No contact enquiries recorded yet.</td></tr>';
+        } else {
+          tbodyContacts.innerHTML = data.contact_messages.map(c => `
+            <tr>
+              <td>#${c.id}</td>
+              <td>${c.name}</td>
+              <td>${c.email}</td>
+              <td>${c.phone || 'N/A'}</td>
+              <td>${c.enquiry_type}</td>
+              <td>${c.message}</td>
+              <td>${c.created_at}</td>
+            </tr>
+          `).join('');
+        }
+      } catch(err) {
+        console.error('Admin API error:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadAdminData);
+  </script>
+</body>
+</html>
